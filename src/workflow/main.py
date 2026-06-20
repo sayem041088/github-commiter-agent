@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from langchain_community.agent_toolkits.github.toolkit import GitHubToolkit
 from langchain_community.utilities.github import GitHubAPIWrapper
 from langchain_core.tools import tool
-from langchain_groq import ChatGroq
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import StateGraph, START, END
 
 load_dotenv()
@@ -17,7 +17,7 @@ class ReleaseState(TypedDict):
     release_notes: str
 
 
-llm = ChatGroq(api_key=os.getenv("GROQ_API_KEY"), model="openai/gpt-oss-120b")
+llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash")
 github = GitHubAPIWrapper()
 toolkit = GitHubToolkit.from_github_api_wrapper(github, include_release_tools=True)  # Prebuilt Github tools
 tools = toolkit.get_tools()
